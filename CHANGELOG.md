@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/).
 
+## [0.8.0] - 2026-12-13
+
+### Added
+
+- `interface`: designs, builds, reviews and fixes web interfaces. Ten topic references (build, direction, layout, type, color, states, motion, copy, review, inspect) behind a routing table, a floor table applied to every change (contrast, focus, target size, 320 px width, text size, states, motion, entrances, color-only meaning, content, token values, template marks), and a report format that labels each claim measured, seen or read.
+- `interface`: `scripts/scan.mjs`, a zero-dependency style scanner for CSS and markup with a `contrast` subcommand, and its test file (67 tests).
+- `interface-init`: a discovery interview (register, users, brand personality, anti-references, accessibility) that writes DESIGN.md and a `.interface/design.json` sidecar, with an unattended mode that records inferences as unverified. The DESIGN.md format comes from the `ai-design-dot-md` skill in `robcsaszar/scaffold`, installed or read once from GitHub only after the person chooses.
+- `interface-live`: live variant sessions in the running app. `scripts/live.mjs` wraps the picked element in source, a helper server on `127.0.0.1` relays events between the page and the agent, and a browser overlay picks elements, takes notes and switches options; `accept`, `discard` and `stop` restore the source from a saved copy (66 tests).
+- `SAFETY.md`: what each shipped script reads, writes, runs and listens on, and the defaults to know about.
+- Eval suites at `evals/interface/`, `evals/interface-init/` and `evals/interface-live/`.
+
+### Changed
+
+- `README.md`: the three skills in the table, a Requirements section and a Safety section.
+- `AGENTS.md`: scripts, tests and eval layout described; script changes need a `SAFETY.md` update and a test run.
+
 ## [0.7.0] - 2026-09-22
 
 ### Added
@@ -34,6 +50,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 - Initial release: with-canvas, with-drag-drop, with-svelte, and with-svg-animation skills.
 
+[0.8.0]: https://github.com/robcsaszar/frontend-kit/releases/tag/v0.8.0
 [0.7.0]: https://github.com/robcsaszar/frontend-kit/releases/tag/v0.7.0
 [0.6.0]: https://github.com/robcsaszar/frontend-kit/releases/tag/v0.6.0
 [0.5.0]: https://github.com/robcsaszar/frontend-kit/releases/tag/v0.5.0

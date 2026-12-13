@@ -1,7 +1,7 @@
 {
   "name": "robcsaszar-frontend-kit",
-  "version": "0.7.0",
-  "description": "Frontend implementation and review skills for canvas, drag-and-drop, Svelte 5 / SvelteKit, and SVG animation work.",
+  "version": "0.8.0",
+  "description": "Frontend implementation and review skills for interface design, canvas, drag-and-drop, Svelte 5 / SvelteKit, and SVG animation work.",
   "author": {
     "name": "Rob Csaszar",
     "url": "https://nhg.design"
@@ -9,6 +9,10 @@
   "repository": "https://github.com/robcsaszar/frontend-kit",
   "license": "MIT",
   "keywords": [
+    "interface-design",
+    "ui-review",
+    "accessibility",
+    "design-md",
     "canvas",
     "drag-and-drop",
     "svelte",
