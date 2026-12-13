@@ -1,0 +1,8 @@
+{
+  "name": "fernwood",
+  "private": true,
+  "version": "0.3.0",
+  "description": "Fernwood: book a cabin in the woods for a weekend.",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "devDependencies": { "vite": "^7.0.0" }
+}

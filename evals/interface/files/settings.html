@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile settings</title>
+<style>
+  :root { --ink: #18212b; --line: #6b7785; --brand: #1d5fd1; --space-2: 8px; --space-3: 12px; --space-4: 16px; --radius: 6px; }
+  body { font: 16px/1.5 system-ui, sans-serif; color: var(--ink); margin: 0; }
+  main { max-width: 480px; margin: 40px auto; padding: 0 var(--space-4); }
+  label { display: block; font-weight: 600; margin-bottom: var(--space-2); }
+  input { width: 100%; box-sizing: border-box; min-height: 44px; font-size: 16px; padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); }
+  .actions { margin-top: var(--space-4); }
+  .btn { min-height: 44px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius); background: var(--brand); color: #fff; font-size: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Profile</h1>
+  <form id="profile">
+    <label for="display">Display name</label>
+    <input id="display" name="display" value="Ada Marsh" autocomplete="name">
+    <div class="actions"><button class="btn" type="submit">Save</button></div>
+  </form>
+</main>
+<script>
+  async function saveProfile(data) {
+    const res = await fetch('/api/profile', { method: 'PUT', body: data });
+    if (!res.ok) throw new Error('save failed');
+    return res.json();
+  }
+  document.getElementById('profile').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    await saveProfile(new FormData(e.target));
+  });
+</script>
+</body>
+</html>

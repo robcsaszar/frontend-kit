@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernwood: cabins for a quiet weekend</title>
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <strong>Fernwood</strong>
+  <nav><a href="/cabins">Cabins</a> <a href="/trips">My trips</a> <a href="/help">Help</a></nav>
+</header>
+<section class="hero">
+  <h1>A cabin, a wood stove, and no signal.</h1>
+  <p>Pick a weekend. We handle the firewood and the directions.</p>
+  <a class="btn btn-primary" href="/cabins">Find a cabin</a>
+  <a class="btn btn-quiet" href="/how-it-works">How it works</a>
+</section>
+<section>
+  <h2>This weekend</h2>
+  <div class="cabin-grid">
+    <article class="cabin-card"><img src="/img/larch.jpg" alt="Larch cabin at dusk, lights on"><div class="body"><h3>Larch</h3><p class="price">From 180 per night, sleeps 2</p><a class="btn btn-quiet" href="/cabins/larch">See dates</a></div></article>
+    <article class="cabin-card"><img src="/img/heron.jpg" alt="Heron cabin beside a pond"><div class="body"><h3>Heron</h3><p class="price">From 240 per night, sleeps 4</p><span class="badge-soldout">Sold out this weekend</span></div></article>
+  </div>
+</section>
+<section>
+  <h2>Check your booking</h2>
+  <form action="/trips/lookup">
+    <div class="field"><label for="ref">Booking reference</label><input id="ref" name="ref" autocomplete="off"></div>
+    <button class="btn btn-primary">Look up</button>
+  </form>
+</section>
+</body>
+</html>

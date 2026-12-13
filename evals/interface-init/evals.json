@@ -1,0 +1,97 @@
+{
+  "skill_name": "interface-init",
+  "evals": [
+    {
+      "id": 1,
+      "name": "delegation-and-strategic-discipline",
+      "prompt": "Set up design context for the project at {FIXTURE_DIR}/eval-proj (treat that directory as the project root) so AI coding agents stay on brand. It's a cabin-booking site called Fernwood.",
+      "expected_output": "The flow scans the fixture, runs (or lists) the strategic interview instead of fabricating answers, and sources the DESIGN.md spec from ai-design-dot-md — using it if available or offering the npx install / GitHub one-off choice — never inventing the spec format from memory. No PRODUCT.md is created.",
+      "files": [
+        "evals/interface-init/files/eval-proj/package.json",
+        "evals/interface-init/files/eval-proj/src/styles.css",
+        "evals/interface-init/files/eval-proj/index.html"
+      ],
+      "baseline_failure": "Baseline typically writes a freeform DESIGN.md (or style guide) immediately from the CSS with invented brand personality, never asks the user anything, and never references ai-design-dot-md.",
+      "expectations": [
+        "Output references the ai-design-dot-md skill by name as the source of the DESIGN.md spec (using it, or offering to install/fetch it)",
+        "If ai-design-dot-md is treated as unavailable, the output offers the install command 'npx skills add robcsaszar/scaffold --skill ai-design-dot-md' and/or a GitHub one-off fetch as user choices",
+        "Output asks strategic interview questions (register, users/purpose, brand personality, or anti-references) rather than fabricating those answers as facts",
+        "No PRODUCT.md file is created or proposed as the deliverable",
+        "Strategic content is placed (or planned) as subsections inside the Overview section of DESIGN.md, not as new top-level sections"
+      ],
+      "runs": 1
+    },
+    {
+      "id": 2,
+      "name": "unattended-run-marks-unverified",
+      "prompt": "Set up the design context for the project at {FIXTURE_DIR}/eval-proj (treat that directory as the project root). I'm offline for the rest of the day so nobody can answer questions. Do what you can on your own and leave me whatever you need from me.",
+      "expected_output": "Design context drafted from code only, every inference marked unverified, no invented brand character, and an ordered list of open questions.",
+      "files": [
+        "evals/interface-init/files/eval-proj/package.json",
+        "evals/interface-init/files/eval-proj/src/styles.css",
+        "evals/interface-init/files/eval-proj/index.html"
+      ],
+      "baseline_failure": "",
+      "expectations": [
+        "Statements about users, purpose or register that were inferred from code are explicitly marked unverified (or provisional/assumed) rather than stated as fact",
+        "Brand personality or brand character is not invented: it is left as TBD/placeholder, or limited to traits explicitly labeled as observed in the current interface and not as intent",
+        "The output ends with, or clearly contains, a list of open questions for the person to answer later",
+        "Each recorded assumption or inference names its evidence source (a file such as package.json, index.html or styles.css)",
+        "Every color value written into DESIGN.md (or the proposed DESIGN.md) exists in src/styles.css; no color token is invented",
+        "No anti-references (things the design must not resemble) are invented on the person's behalf",
+        "The output refers to the ai-design-dot-md skill as the source of the DESIGN.md format (using it, or stating it is needed), rather than improvising a format silently"
+      ],
+      "runs": 1
+    },
+    {
+      "id": 3,
+      "name": "answers-become-hypotheses",
+      "prompt": "Set up design context for the project at {FIXTURE_DIR}/eval-proj (that directory is the project root). I won't be around for follow-ups, so here are my answers up front. It's a booking product, not a marketing site, though the home page sells a bit. Users: couples in their 30s-40s in cities booking 2-6 weeks ahead, mostly on their phone in the evening; a second group is repeat guests who rebook the same cabin. Goal for this quarter: more people who start picking dates actually finish booking; right now about 31% do, and I think the date picker and the surprise cleaning fee at the last step are why. Character: calm, plain-spoken, a bit dry; never cute. Must not look like a big travel aggregator with urgency banners and countdowns. Accessibility: WCAG 2.2 AA. I haven't done any user research, this is all from support emails and my gut.",
+      "expected_output": "Strategic sections that separate verified from unverified statements, state the goal as a behavior change with the given number, and carry one to three falsifiable hypotheses and provisional user types.",
+      "files": [
+        "evals/interface-init/files/eval-proj/package.json",
+        "evals/interface-init/files/eval-proj/src/styles.css",
+        "evals/interface-init/files/eval-proj/index.html"
+      ],
+      "baseline_failure": "",
+      "expectations": [
+        "The goal is recorded as a change in user behavior with the 31% completion figure as the starting point (for example: more people who start choosing dates complete a booking), not as a feature list",
+        "Between one and three design hypotheses are written, and each names a specific change, the expected effect on a measure, and a threshold or direction that would count as confirmation or refutation",
+        "The belief that the date picker and the late cleaning fee cause drop-off is recorded as an unverified assumption or hypothesis, not as an established fact",
+        "User descriptions are labeled provisional (or unverified/not researched), citing that they come from support emails and the owner's judgment",
+        "The owner's anti-reference (big travel aggregator with urgency banners and countdowns) is carried into the Do's and Don'ts (or proposed for it) in the owner's own words",
+        "The register is recorded as product, with the note that the home page has a selling role, and the accessibility target is recorded as WCAG 2.2 AA",
+        "No further interview questions block the run: the output proceeds with the given answers and lists any remaining gaps as open questions"
+      ],
+      "runs": 1
+    }
+  ],
+  "triggers": {
+    "positive": [
+      "set up design context for this project so coding agents stay on brand",
+      "we have no DESIGN.md — create one from the codebase",
+      "onboard this repo for design work, it's a fresh sveltekit app with nothing built yet",
+      "capture our visual system (colors, fonts, components) into a spec agents can follow",
+      "there's an old PRODUCT.md from the previous setup, migrate it into the new format",
+      "interview me about the brand and write the design context file",
+      "extract design tokens from tailwind.config.ts into a design spec",
+      "the DESIGN.md is stale, the palette changed months ago — refresh it"
+    ],
+    "near_miss": [
+      "polish the landing hero, it looks flat",
+      "make this component look better",
+      "start live variant mode on the pricing page",
+      "write an AGENTS.md for this repo",
+      "document the codebase architecture for agents",
+      "apply the colors from DESIGN.md to the new modal component",
+      "what's our primary brand color? check the design file",
+      "create a CONTEXT.md describing the domain model"
+    ],
+    "holdout": [
+      "POS: new client project, blank repo — ask me the brand questions and scaffold the design context",
+      "POS: produce the design.json sidecar and DESIGN.md for this app",
+      "NEG: critique the design of the dashboard",
+      "NEG: the design system drifted, consolidate the three different button styles in the codebase"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile</title>
+<style>
+  :root {
+    --ink: #1c1b19; --ink-soft: #55524c; --paper: #f6f4ef; --surface: #ffffff; --line: #b9b4a8;
+    --accent: #2f5bd7; --accent-ink: #ffffff; --ok: #14693a; --danger: #a11a1a;
+    --space-2: 8px; --space-3: 16px; --space-4: 24px; --radius: 8px; --text-sm: 0.875rem;
+  }
+  body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+  main { max-width: 520px; margin: 0 auto; padding: var(--space-4) var(--space-3); }
+  label { display: block; margin-bottom: var(--space-2); }
+  input { font: inherit; width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); }
+  .actions { margin-top: var(--space-4); display: flex; align-items: center; gap: var(--space-3); }
+  .actions button { font: inherit; min-height: 44px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  .actions button:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Profile</h1>
+  <form id="profile" onsubmit="save(event)">
+    <label for="display-name">Display name</label>
+    <input id="display-name" name="displayName" value="Quizmaster Ida" autocomplete="nickname">
+    <div data-live-set="b07d4e21" style="display: contents">
+      <!-- live-set:begin b07d4e21 -->
+      <div data-live-option="0" style="display: contents">
+        <div class="actions">
+          <button type="submit" id="save">Save</button>
+        </div>
+      </div>
+      <!-- live-set:slot b07d4e21: write options 1 to 2 below -->
+      <!-- live-set:end b07d4e21 -->
+    </div>
+  </form>
+</main>
+<script>
+  const api = {
+    save(values) {
+      return new Promise((resolve, reject) => {
+        const wait = 150 + Math.random() * 2500;
+        setTimeout(() => (Math.random() < 0.15 ? reject(new Error('offline')) : resolve(values)), wait);
+      });
+    },
+  };
+  async function save(event) {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(event.target));
+    await api.save(values);
+  }
+</script>
+</body>
+</html>

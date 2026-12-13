@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #1f2933; }
+  form { max-width: 360px; margin: 48px auto; padding: 0 16px; }
+  h1 { font-size: 22px; }
+  input { width: 100%; box-sizing: border-box; height: 32px; font-size: 13px; padding: 0 8px; border: 1px solid #e3e6ea; border-radius: 4px; margin-bottom: 12px; outline: none; }
+  input::placeholder { color: #b6bcc4; }
+  .err { color: #ff6b6b; font-size: 11px; margin: -8px 0 10px; display: none; }
+  .err.on { display: block; }
+  button { height: 30px; padding: 0 14px; border: 0; border-radius: 4px; background: #3b82f6; color: #fff; font-size: 13px; }
+  button:disabled { background: #cfd6de; }
+  .req { color: #ff6b6b; }
+</style>
+</head>
+<body>
+<form id="f" novalidate>
+  <h1>Create account</h1>
+  <input id="name" placeholder="Full name *">
+  <input id="email" placeholder="Email *">
+  <div class="err" id="email-err">Invalid</div>
+  <input id="pw" type="password" placeholder="Password *">
+  <div class="err" id="pw-err">Invalid</div>
+  <input id="company" placeholder="Company">
+  <button id="go" disabled>Submit</button>
+</form>
+<script>
+  const email = document.getElementById('email');
+  const pw = document.getElementById('pw');
+  const name = document.getElementById('name');
+  const go = document.getElementById('go');
+  function check() {
+    const okEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value);
+    const okPw = pw.value.length >= 10;
+    document.getElementById('email-err').classList.toggle('on', !okEmail);
+    document.getElementById('pw-err').classList.toggle('on', !okPw);
+    go.disabled = !(okEmail && okPw && name.value.trim());
+  }
+  for (const el of [email, pw, name]) el.addEventListener('input', check);
+  document.getElementById('f').addEventListener('submit', (e) => {
+    e.preventDefault();
+    fetch('/api/signup', { method: 'POST', body: new FormData(e.target) });
+  });
+</script>
+</body>
+</html>

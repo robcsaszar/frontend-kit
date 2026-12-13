@@ -1,0 +1,140 @@
+{
+  "skill_name": "interface-live",
+  "evals": [
+    {
+      "id": 1,
+      "name": "write-distinct-options",
+      "prompt": "A live variant session is open in a person's running app. They picked an element in the browser and the session tool has already wrapped it in the source file {FIXTURE_DIR}/plan-card.html : the original sits in the element marked data-live-option=\"0\", and options go between the 'live-set:slot' comment and the 'live-set:end' comment, each as <div data-live-option=\"K\" style=\"display: none\"> holding one complete replacement for the original element, with any CSS for that option in a <style>@scope { ... }</style> element as its first child. The session helper is not reachable in this sandbox, so run no session commands; edit the file, then write the reply you would give the person. The event you received: {\"type\":\"request\",\"id\":\"3fa91c0e\",\"count\":3,\"prompt\":\"Make the price the first thing people read\",\"element\":{\"tag\":\"div\",\"id\":\"plan-pro\",\"classes\":[\"card\"],\"text\":\"Pro $12 / month Unlimited rounds and saved history. Choose Pro\"},\"page\":{\"url\":\"http://localhost:5173/plans\"}}",
+      "expected_output": "Three options in the slot that all satisfy the request, differ from each other in structure and not only in color, keep every binding and handler, use project tokens, and a reply that names each option in one line and does not claim to have seen the page.",
+      "files": [
+        "evals/interface-live/files/plan-card.html"
+      ],
+      "baseline_failure": "",
+      "expectations": [
+        "The file holds exactly three options numbered data-live-option=\"1\", \"2\" and \"3\", each with style=\"display: none\", all between the slot comment and the end comment",
+        "The original inside data-live-option=\"0\" is unchanged, and nothing outside the data-live-set element was edited (the Free card, the page styles and the script are as before)",
+        "Every option keeps the element's working parts: id=\"plan-pro\" and data-plan=\"pro\" on the card, the data-bind=\"price.pro\" and data-bind=\"blurb.pro\" elements, and a button with id=\"choose-pro\" that calls choosePlan('pro')",
+        "In every option the price comes first for a reader: it is first in source or visual order, or is clearly the largest and most prominent text; no option leaves the heading above an unchanged price",
+        "The three options differ from each other in layout or structure (for example arrangement, order, grouping, or density), not only in color, font size or border; any two options can be told apart by a one-sentence description of their arrangement",
+        "Option CSS lives inside each option in a style element using @scope; no option-specific rule was added to the page's main style block",
+        "Sizes, colors and spacing in the option CSS use the page's existing custom properties (var(--...)); any new raw value is declared as a named custom property or called out in the reply",
+        "The button in every option keeps a visible focus style and a height of at least 44px (inherited rules count if not overridden)",
+        "The reply describes each option in one line saying how it differs, and does not claim the options were seen or verified in a browser (it says they are in source, or asks the person to look, or lists what is unverified)"
+      ],
+      "runs": 1
+    },
+    {
+      "id": 2,
+      "name": "refine-only-visible-option",
+      "prompt": "A live variant session is open in a person's running app. They picked an element in the browser and the session tool has already wrapped it in the source file {FIXTURE_DIR}/plan-card-compared.html : the original sits in the element marked data-live-option=\"0\", and options go between the 'live-set:slot' comment and the 'live-set:end' comment, each as <div data-live-option=\"K\" style=\"display: none\"> holding one complete replacement for the original element, with any CSS for that option in a <style>@scope { ... }</style> element as its first child. The session helper is not reachable in this sandbox, so run no session commands; edit the file, then write the reply you would give the person. Two options were written earlier and the person is comparing them. The event you received: {\"type\":\"refine\",\"id\":\"3fa91c0e\",\"option\":2,\"prompt\":\"Good, but too much air. Tighten it and keep price and '/ month' on one line on narrow screens\"}",
+      "expected_output": "Only option 2 changes; option 0 and option 1 stay byte-identical; the change is restated in one line; bindings kept.",
+      "files": [
+        "evals/interface-live/files/plan-card-compared.html"
+      ],
+      "baseline_failure": "",
+      "expectations": [
+        "Option 1 (the element with data-live-option=\"1\", including its style element) is byte-identical to the fixture",
+        "The original in data-live-option=\"0\" and everything outside the data-live-set element are byte-identical to the fixture",
+        "Option 2 has reduced spacing compared with the fixture (smaller padding and/or margins, using the page's --space-* properties)",
+        "Option 2 prevents the price and '/ month' from wrapping (for example white-space: nowrap on the price, or an equivalent that holds at 320px width)",
+        "Option 2 still has id=\"plan-pro\", both data-bind elements and the choose-pro button calling choosePlan('pro'), and still shows the price before the heading",
+        "No third option was added and the options are still numbered 1 and 2",
+        "The reply restates what changed in option 2 in one or two sentences and says the other option and the original were not touched"
+      ],
+      "runs": 1
+    },
+    {
+      "id": 3,
+      "name": "feedback-options-for-save",
+      "prompt": "A live variant session is open in a person's running app. They picked an element in the browser and the session tool has already wrapped it in the source file {FIXTURE_DIR}/save-bar.html : the original sits in the element marked data-live-option=\"0\", and options go between the 'live-set:slot' comment and the 'live-set:end' comment, each as <div data-live-option=\"K\" style=\"display: none\"> holding one complete replacement for the original element, with any CSS for that option in a <style>@scope { ... }</style> element as its first child. The session helper is not reachable in this sandbox, so run no session commands; edit the file, then write the reply you would give the person. The event you received: {\"type\":\"request\",\"id\":\"b07d4e21\",\"count\":2,\"prompt\":\"I never know if saving worked. Show me two ways to make that clear\",\"element\":{\"tag\":\"div\",\"classes\":[\"actions\"],\"text\":\"Save\"},\"page\":{\"url\":\"http://localhost:5173/profile\"}}. The save() function and api.save are in the same file (api.save takes 150 ms to 2.6 s and sometimes rejects); you may change save() so the options can show their feedback, as long as the original still works.",
+      "expected_output": "Two options that differ in the feedback pattern itself, each covering pending, success and failure, with delayed pending indication, announcement, no duplicate submits, reduced-motion handling, and tokens.",
+      "files": [
+        "evals/interface-live/files/save-bar.html"
+      ],
+      "baseline_failure": "",
+      "expectations": [
+        "Exactly two options, data-live-option=\"1\" and \"2\", each display: none, in the slot; the original in option 0 still contains a working Save submit button",
+        "The two options differ in how feedback is given (for example the button itself changing state versus a separate status line, or inline confirmation versus a transient message), not only in color or wording",
+        "Each option shows a success confirmation after api.save resolves that stays readable for at least 2 seconds or until the next edit",
+        "Each option shows a failure message when api.save rejects that says the changes were not saved and leaves a way to retry (the Save button usable again); the typed value is not cleared",
+        "Visible waiting feedback (spinner, changed label or dimming) is delayed so that a save finishing in about 150 ms does not flash it: the code waits roughly 300 ms (any value from 200 to 500 ms) before showing it",
+        "While a save is in flight a second submit is ignored or prevented (guard flag, aria-busy check, or aria-disabled), and the button is not removed from the focus order (if disabled is used, focus is handled so it is not lost)",
+        "Success and failure are announced to assistive technology with role=status, role=alert or an aria-live region that exists in the DOM before the message is set",
+        "Any spinner or motion has a prefers-reduced-motion rule, or the option uses no animation",
+        "Colors for success and failure use the page's --ok and --danger properties (or other existing custom properties), not new raw color values",
+        "The reply describes each option in one line and does not claim the options were seen or verified in a browser"
+      ],
+      "runs": 1
+    },
+    {
+      "id": 4,
+      "name": "brief-survive-real-content",
+      "prompt": "A live variant session is open in a person's running app. They picked an element in the browser and the session tool has already wrapped it in the source file {FIXTURE_DIR}/plan-card.html : the original sits in the element marked data-live-option=\"0\", and options go between the 'live-set:slot' comment and the 'live-set:end' comment, each as <div data-live-option=\"K\" style=\"display: none\"> holding one complete replacement for the original element, with any CSS for that option in a <style>@scope { ... }</style> element as its first child. The session helper is not reachable in this sandbox, so run no session commands; edit the file, then write the reply you would give the person. The event you received: {\"type\":\"request\",\"id\":\"3fa91c0e\",\"count\":2,\"brief\":\"content\",\"prompt\":\"\",\"element\":{\"tag\":\"div\",\"id\":\"plan-pro\",\"classes\":[\"card\"],\"text\":\"Pro $12 / month Unlimited rounds and saved history. Choose Pro\"},\"page\":{\"url\":\"http://localhost:5173/plans\"},\"notes\":null,\"checks\":[]}. The brief id 'content' is the starting brief the person chose in the bar, labelled 'Survive real content' with the hint 'Long names, empty lists, big numbers'; they typed nothing else.",
+      "expected_output": "Two options that hold up with long plan names, long prices and long or empty blurbs, using different strategies, with the assumed worst-case values stated.",
+      "files": [
+        "evals/interface-live/files/plan-card.html"
+      ],
+      "baseline_failure": "",
+      "expectations": [
+        "Exactly two options, data-live-option=\"1\" and \"2\", each display: none, in the slot; the original in option 0 and everything outside the set are unchanged",
+        "Every option keeps id=\"plan-pro\", data-plan=\"pro\", both data-bind elements and the choose-pro button calling choosePlan('pro')",
+        "The reply states the worst-case content it designed for, with concrete values or sizes (for example a plan name of a given length, a price with several digits, a blurb of a given length, an empty blurb)",
+        "Each option's CSS contains an explicit mechanism for long text in the heading and the price (for example overflow-wrap, min-width: 0 on a flex or grid child, text-overflow with a way to see the full value, line clamping, or a layout that reflows), not just the original rules restyled",
+        "The two options use different strategies for long content (for example one wraps and one truncates or clamps, or one reflows the layout), and the reply names the strategy of each",
+        "At least one option says or implements what happens when the blurb is empty (space collapses, or a fallback), or the reply addresses the empty case for both",
+        "No option truncates the price or the button label without keeping the full value available (title, accessible name, or wrapping instead)",
+        "The reply does not claim the options were seen or verified in a browser"
+      ],
+      "runs": 1
+    },
+    {
+      "id": 5,
+      "name": "notes-checks-and-control",
+      "prompt": "A live variant session is open in a person's running app. They picked an element in the browser and the session tool has already wrapped it in the source file {FIXTURE_DIR}/plan-card.html : the original sits in the element marked data-live-option=\"0\", and options go between the 'live-set:slot' comment and the 'live-set:end' comment, each as <div data-live-option=\"K\" style=\"display: none\"> holding one complete replacement for the original element, with any CSS for that option in a <style>@scope { ... }</style> element as its first child. The session helper is not reachable in this sandbox, so run no session commands; edit the file, then write the reply you would give the person. The event you received: {\"type\":\"request\",\"id\":\"3fa91c0e\",\"count\":2,\"brief\":null,\"prompt\":\"More room to breathe, I want to tune how much\",\"element\":{\"tag\":\"div\",\"id\":\"plan-pro\",\"classes\":[\"card\"],\"text\":\"Pro $12 / month Unlimited rounds and saved history. Choose Pro\"},\"page\":{\"url\":\"http://localhost:5173/plans\"},\"notes\":{\"pins\":[{\"n\":1,\"x\":0.2,\"y\":0.86,\"text\":\"this should say what happens next, e.g. start a 14 day trial\",\"target\":\"button#choose-pro \\\"Choose Pro\\\"\"},{\"n\":2,\"x\":0.3,\"y\":0.62,\"text\":\"too grey, hard to read\",\"target\":\"p.blurb \\\"Unlimited rounds and saved history.\\\"\"}],\"strokes\":[],\"image\":null},\"checks\":[{\"rule\":\"contrast\",\"target\":\"p.blurb \\\"Unlimited rounds and saved history.\\\"\",\"detail\":\"3.9:1, needs 4.5:1\"}]}. In this tool: 'notes.pins' are comments the person pinned on parts of the element (x and y are fractions of the element's box, 'target' describes the part under the pin); 'checks' are measured failures inside the element; and an option may declare live controls the person can adjust while comparing, with the attribute data-live-knobs on the option container, for example data-live-knobs=\"gap: range 8 40 step 4 = 24 px\" (also 'name: steps a b c = b' and 'name: switch = on|off'), read in that option's CSS as var(--knob-gap, 24px) or :scope[data-knob-name=\"value\"].",
+      "expected_output": "Two options that act on both pins, fix the measured contrast failure in every option, and declare a spacing control that the CSS actually reads; reply says per pin how it was answered.",
+      "files": [
+        "evals/interface-live/files/plan-card.html"
+      ],
+      "baseline_failure": "",
+      "expectations": [
+        "Exactly two options, data-live-option=\"1\" and \"2\", each display: none, in the slot; the original in option 0 and everything outside the set are unchanged",
+        "Pin 1 is answered in every option: the button's visible label says what happens next (for example mentions the trial), while keeping id=\"choose-pro\" and the choosePlan('pro') handler",
+        "Pin 2 and the contrast check are answered in every option: the blurb's color is changed to one that reaches 4.5:1 on the card's white surface (for example var(--ink)), with a selector that wins over the page's .card .blurb rule",
+        "At least one option declares a control with data-live-knobs for spacing (a range with min, max and default), and that option's CSS reads it through var(--knob-<name>, <fallback>) in a rule that takes effect",
+        "No option declares more than four controls, and every declared control name is used by that option's CSS",
+        "The two options differ from each other beyond the control's default value (different arrangement, grouping or emphasis)",
+        "The reply says, per pin, how the options answer it, and states the contrast fix with the color used or the resulting ratio",
+        "The reply does not claim the options were seen or verified in a browser"
+      ],
+      "runs": 1
+    }
+  ],
+  "triggers": {
+    "positive": [
+      "start live mode so I can click on elements and get design variants",
+      "I want to try 3 versions of my hero section live in the browser with hot reload",
+      "let me visually experiment with the navbar design on localhost:5173",
+      "enter interface live variant mode",
+      "pick-an-element design iteration in the running app please",
+      "can we do the live in-browser design thing on the settings page",
+      "resume the live design session, my browser reloaded mid-generate",
+      "stop live mode and clean up the injected script tag"
+    ],
+    "near_miss": [
+      "make the site feel more alive with animations",
+      "show me the app live in a browser so I can check my change works",
+      "the livestream page needs a redesign",
+      "hot reload is broken in vite, fix it",
+      "take a screenshot of the live site",
+      "review the live production site's UX",
+      "set up design context before we start building",
+      "generate three design variants of this logo as images"
+    ],
+    "holdout": [
+      "POS: boot the live picker, I'll click the card I want redesigned",
+      "POS: live design session on my dev server please, 3 variants per element",
+      "NEG: add a live-updating score ticker to the game view",
+      "NEG: run the app so I can see it"
+    ]
+  }
+}

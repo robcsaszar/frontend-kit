@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans</title>
+<style>
+  :root {
+    --ink: #1c1b19; --ink-soft: #55524c; --paper: #f6f4ef; --surface: #ffffff;
+    --line: #dcd8cf; --accent: #2f5bd7; --accent-ink: #ffffff;
+    --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 40px;
+    --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.375rem; --text-xl: 2rem;
+    --radius: 8px;
+  }
+  body { margin: 0; font: var(--text-md)/1.5 Georgia, serif; color: var(--ink); background: var(--paper); }
+  main { max-width: 760px; margin: 0 auto; padding: var(--space-5) var(--space-3); }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-4); }
+  .card h2 { font-size: var(--text-lg); margin: 0 0 var(--space-3); }
+  .card .price { font-size: var(--text-xl); font-weight: 700; margin: 0 0 var(--space-3); }
+  .card .blurb { color: var(--ink-soft); margin: 0 0 var(--space-4); }
+  .card button { font: inherit; font-size: var(--text-sm); min-height: 44px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius); background: var(--ink); color: var(--surface); cursor: pointer; }
+  .card button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Plans</h1>
+  <div class="plans">
+    <div data-live-set="3fa91c0e" style="display: contents">
+      <!-- live-set:begin 3fa91c0e -->
+      <div data-live-option="0" style="display: contents">
+        <div class="card" id="plan-pro" data-plan="pro">
+          <h2>Pro</h2>
+          <p class="price"><span data-bind="price.pro">$12</span> / month</p>
+          <p class="blurb" data-bind="blurb.pro">Unlimited rounds and saved history.</p>
+          <button type="button" id="choose-pro" onclick="choosePlan('pro')">Choose Pro</button>
+        </div>
+      </div>
+      <!-- live-set:slot 3fa91c0e: write options 1 to 3 below -->
+      <!-- live-set:end 3fa91c0e -->
+    </div>
+    <div class="card" id="plan-free" data-plan="free">
+      <h2>Free</h2>
+      <p class="price"><span data-bind="price.free">$0</span></p>
+      <p class="blurb" data-bind="blurb.free">Three rounds a night.</p>
+      <button type="button" id="choose-free" onclick="choosePlan('free')">Start free</button>
+    </div>
+  </div>
+</main>
+<script>
+  function choosePlan(plan) { document.body.dataset.chosen = plan; }
+</script>
+</body>
+</html>
