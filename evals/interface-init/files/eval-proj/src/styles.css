@@ -1,0 +1,31 @@
+:root {
+  --moss-700: #2f4a3a;
+  --moss-500: #4d7a5f;
+  --bark-900: #231d18;
+  --bark-600: #5c5148;
+  --paper-50: #f7f3ec;
+  --paper-200: #e6dece;
+  --ember-500: #c8553d;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Public Sans", system-ui, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --radius-sm: 4px; --radius-md: 10px;
+}
+body { margin: 0; background: var(--paper-50); color: var(--bark-900); font: 17px/1.6 var(--font-body); }
+h1, h2 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; }
+h1 { font-size: 44px; }
+h2 { font-size: 28px; }
+.site-header { display: flex; justify-content: space-between; align-items: center; padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--paper-200); }
+.hero { padding: var(--space-12) var(--space-6); max-width: 720px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-6); border-radius: var(--radius-md); border: 0; font: inherit; font-weight: 600; }
+.btn-primary { background: var(--moss-700); color: var(--paper-50); }
+.btn-primary:hover { background: var(--moss-500); }
+.btn-quiet { background: transparent; color: var(--moss-700); box-shadow: inset 0 0 0 1px var(--moss-700); }
+.cabin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-6); padding: var(--space-6); }
+.cabin-card { background: #fff; border: 1px solid var(--paper-200); border-radius: var(--radius-md); overflow: hidden; }
+.cabin-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.cabin-card .body { padding: var(--space-4); }
+.price { color: var(--bark-600); }
+.badge-soldout { color: var(--ember-500); font-weight: 600; }
+.field { display: grid; gap: var(--space-1); margin-bottom: var(--space-4); }
+.field input { min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--bark-600); border-radius: var(--radius-sm); font: inherit; }

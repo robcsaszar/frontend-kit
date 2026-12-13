@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved searches</title>
+<style>
+  :root { --ink: #18212b; --muted: #55606c; --line: #d5dae0; --danger: #b42318; --space-2: 8px; --space-3: 12px; --space-4: 16px; }
+  body { font: 16px/1.5 system-ui, sans-serif; color: var(--ink); margin: 0; }
+  main { max-width: 560px; margin: 40px auto; padding: 0 var(--space-4); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+  .meta { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Saved searches</h1>
+  <ul id="list">
+    <li data-id="s1"><div><div>Two-bed flats under 1,400, north side</div><div class="meta">12 new results</div></div></li>
+    <li data-id="s2"><div><div>Ground floor, garden, pets allowed</div><div class="meta">No new results</div></div></li>
+    <li data-id="s3"><div><div>Studios near the river with parking</div><div class="meta">3 new results</div></div></li>
+  </ul>
+</main>
+<script>
+  const api = {
+    remove: (id) => fetch('/api/searches/' + id, { method: 'DELETE' }),
+    restore: (id) => fetch('/api/searches/' + id + '/restore', { method: 'POST' }),
+  };
+</script>
+</body>
+</html>

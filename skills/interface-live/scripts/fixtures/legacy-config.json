@@ -1,0 +1,7 @@
+{
+  "files": ["index.html", "pages/*.html"],
+  "exclude": ["pages/skip.html"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}
