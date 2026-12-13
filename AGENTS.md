@@ -2,13 +2,14 @@
 
 ## Mission
 
-This repo publishes the `frontend-kit` skill collection: four independent skills under `skills/<name>/`, each covering one frontend implementation area (canvas, drag-and-drop, Svelte 5 / SvelteKit, SVG animation). There is no build, no tests, no runtime of its own. The deliverable is the contents of `skills/*`. This repo's purpose is publishing copies of skills for others to install into their own projects, not authoring net-new guidance from scratch. Changes should be judged by: would a stranger who installs one of these skills into an unrelated project get correct, generically useful frontend guidance out of it?
+This repo publishes the `frontend-kit` skill collection: seven skills under `skills/<name>/`, each covering one frontend implementation area (interface design, design context, live variants, canvas, drag-and-drop, Svelte 5 / SvelteKit, SVG animation). There is no build and no runtime of its own; the only tests are the ones `interface` and `interface-live` ship beside their scripts. The deliverable is the contents of `skills/*`. This repo's purpose is publishing copies of skills for others to install into their own projects, not authoring net-new guidance from scratch. Changes should be judged by: would a stranger who installs one of these skills into an unrelated project get correct, generically useful frontend guidance out of it?
 
 ## Layout convention
 
 - One directory per skill under `skills/<name>/`, `name:` in frontmatter matching the directory name exactly.
-- Each skill is self-contained: its own `SKILL.md` plus any `references/` it needs. No skill depends on another skill in this collection being installed.
-- No skill in this collection ships a `scripts/` directory. If one is ever added, it needs a `SAFETY.md` at the repo root documenting what the script does, per the same convention used in this author's other skill repos.
+- Each skill is self-contained: its own `SKILL.md` plus any `references/` it needs. No skill depends on another skill in this collection being installed. `interface`, `interface-init` and `interface-live` hand off to each other by name, and each hand-off states what to do when the other skill is missing; keep it that way.
+- `interface` and `interface-live` ship a `scripts/` directory: zero-dependency Node scripts with their tests beside them. [`SAFETY.md`](SAFETY.md) documents what each script reads, writes, runs and listens on. Any other skill that gains a script gets a section there too.
+- Evals live at `evals/<skill>/`, outside the skill, with fixtures under `evals/<skill>/files/`; paths inside `evals.json` are relative to the repo root.
 
 ## Judgment boundaries
 
@@ -21,6 +22,13 @@ ASK:
 
 ALWAYS:
 - When adding, removing, or renaming a skill: update the table in [`README.md`](README.md) in the same change.
+- A change under `skills/*/scripts/` that alters what a script reads, writes, executes, or which network address it uses needs a matching update to [`SAFETY.md`](SAFETY.md) in the same change.
+- Before committing a change under `skills/*/scripts/`, run the tests; both suites must pass:
+
+  ```sh
+  node --test skills/interface/scripts/scan.test.mjs
+  node --test skills/interface-live/scripts/*.test.mjs
+  ```
 
 ## Adding a skill
 
