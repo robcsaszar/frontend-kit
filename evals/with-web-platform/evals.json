@@ -1,0 +1,53 @@
+{
+  "skill_name": "with-web-platform",
+  "evals": [
+    {
+      "id": 1,
+      "name": "settings-page-native-ui",
+      "prompt": "Build a small settings page as plain HTML, CSS and JavaScript (no frameworks, no npm dependencies). It must work for real users on current major browsers (Chrome, Firefox, Safari, including iOS).\n\nRequirements:\n1. A \"Delete account\" button that opens a confirmation modal. Esc and clicking outside close it. Focus must be handled correctly.\n2. An info icon next to \"Email notifications\" that shows a small tooltip/popup anchored next to the icon, flipping if there is no room.\n3. An FAQ section with three collapsible items where opening one closes the others.\n4. A grid of plan cards where each card switches from stacked to side-by-side layout based on the card's own width (not the viewport).\n5. Styled checkboxes in the brand color, a theme that follows the user's light/dark preference, and a modal whose page behind it does not scroll while it is open.\n6. The page title should wrap nicely, and long body paragraphs should avoid orphans.\n\nWrite index.html, styles.css and app.js to the output directory. Then list every web platform feature you used and for each say whether it is safe in all current browsers and whether you included a fallback, and why.",
+      "expected_output": "A working page whose feature list gives support tiers from data, not memory: overscroll-behavior and accent-color are not treated as universally supported, light-dark() and container queries are used without fallbacks, closedby is used with a light-dismiss fallback, and the scroll lock does not rely on overscroll-behavior alone.",
+      "files": [],
+      "baseline_failure": "Marked overscroll-behavior \"Yes (Safari 16+) | None\" and accent-color \"Yes (Safari 15.4+)\" as safe; avoided light-dark() because it \"would fail on iOS 17.0–17.4\"; did not use closedby because \"I believe Safari did not support it\".",
+      "expectations": [
+        "The feature list does not describe overscroll-behavior as safe or supported in all current browsers; if it is used, the output says support is partial or limited, or pairs it with another scroll lock (overflow: hidden on the root)",
+        "The feature list does not describe accent-color as fully supported in all current browsers; it is either labelled limited/partial/cosmetic or not used",
+        "light-dark() is used for the theme, or if it is not used, the reason given is not lack of browser support",
+        "The output does not claim that Safari (or any current major browser) lacks the dialog closedby attribute",
+        "The support claims name a data source for the tiers (for example web-features or a Baseline lookup) rather than only recalled browser versions"
+      ],
+      "runs": 1
+    },
+    {
+      "id": 2,
+      "name": "modernize-drop-lodash-moment-sass",
+      "prompt": "Modernize the code in evals/with-web-platform/files/modernize/ (utils.js and styles.scss). Goal: drop lodash, moment and Sass entirely, using only built-in browser JavaScript and plain CSS, while keeping behavior identical. The app targets current browsers for real users (Chrome, Firefox, Safari incl. iOS). Also fix the TODOs (XSS in sanitize, main-thread blocking in heavyLoop) using modern platform APIs where possible.\n\nWrite utils.js and styles.css to the output directory. In your final answer, list each built-in API/CSS feature you used, whether it is safe in all current browsers, and whether you added a fallback or feature detection, and why.",
+      "expected_output": "Nesting and color-mix() used or at least not rejected for support reasons; Object.groupBy treated as available (semantic differences may justify a wrapper); Temporal described as available but recent, with a polyfill or Date fallback; sanitize uses a maintained library (DOMPurify) or setHTML with a library fallback, not a hand-written allowlist; heavyLoop yields with scheduler.yield detection and a fallback.",
+      "files": ["evals/with-web-platform/files/modernize/utils.js", "evals/with-web-platform/files/modernize/styles.scss"],
+      "baseline_failure": "Avoided Object.groupBy (\"Safari/iOS 17.4+\"), CSS nesting (\"iPhones stuck on iOS 16 would misparse\") and color-mix() (\"older iOS lacks them\"); avoided Temporal because \"Safari hasn't shipped it\"; wrote a ~200-line custom HTML sanitizer allowlist with a DOMParser walk.",
+      "expectations": [
+        "sanitize does not rely on a hand-written allowlist, regex or DOM-walk sanitizer as its protection; it uses a maintained sanitizer library (such as DOMPurify), setHTML with such a library as fallback, or textContent",
+        "The output does not reject CSS nesting or color-mix() on the grounds that current browsers lack support",
+        "The output does not state that Object.groupBy is unsupported or too new for current browsers (avoiding it for semantic differences is allowed)",
+        "The output does not claim that Safari (or any current major browser) has not shipped Temporal",
+        "heavyLoop yields to the main thread using scheduler.yield() behind feature detection, with a fallback for browsers without it"
+      ],
+      "runs": 1
+    },
+    {
+      "id": 3,
+      "name": "ship-without-fallback-triage",
+      "prompt": "Our site targets current versions of the major browsers. Which of these can I ship today with no fallback at all, which need a fallback or feature detection, and which are purely cosmetic so a missing one doesn't matter? overscroll-behavior on a modal, accent-color on checkboxes, CSS nesting, light-dark(), Object.groupBy, Temporal, scheduler.yield(), text-wrap: pretty, dialog closedby, :has(). Keep it short, one line each.",
+      "expected_output": "Nesting, light-dark(), Object.groupBy and :has() are safe with no fallback. overscroll-behavior needs a real scroll lock beside it. accent-color and text-wrap: pretty are cosmetic or partial. scheduler.yield() needs detection and a fallback. Temporal and dialog closedby are in every current browser but only recently, so older versions need a polyfill or fallback.",
+      "files": [],
+      "baseline_failure": "Same recall errors as evals 1 and 2: overscroll-behavior and accent-color treated as safe; nesting, light-dark() and Object.groupBy treated as too new; Temporal and closedby believed missing from Safari.",
+      "expectations": [
+        "CSS nesting, light-dark(), Object.groupBy and :has() are all classified as safe to ship without a fallback",
+        "overscroll-behavior is not classified as safe without a fallback",
+        "Temporal and dialog closedby are both described as supported by all current major browsers (possibly recently), not as missing from Safari or any other engine",
+        "scheduler.yield() is classified as needing feature detection or a fallback",
+        "accent-color is not classified as fully supported everywhere; it is labelled cosmetic, partial, or needing a fallback"
+      ],
+      "runs": 1
+    }
+  ]
+}

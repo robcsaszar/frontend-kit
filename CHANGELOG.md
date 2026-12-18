@@ -7,11 +7,13 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Added
 
 - `with-web-platform`: Baseline-aware choice of CSS, HTML, JavaScript and Web API features. A four-phase procedure (find the target, look up every feature, choose and write, report a support ledger), references for CSS, HTML, JavaScript, Web APIs and fallbacks chosen by consequence, and generated status tables from the `web-features` dataset.
+- `with-web-platform`: eval suite in `evals/with-web-platform/` (three scenarios from baseline probes).
 - `with-web-platform`: `scripts/baseline.mjs`, a zero-dependency `lookup` over the bundled data and a `regen` command that rebuilds it from the `web-features` npm package with integrity checking, and its test file.
 
 ### Changed
 
 - `README.md`, `AGENTS.md`, `SAFETY.md`: the new skill, its script and its test command.
+- `with-web-platform`: from the first eval, a rule for features newly available less than three months ago (ship bare or fall back, never both), a fixed five-column ledger with every cell filled and rejected swaps as rows, and no assumed target before checking browserslist and policy files.
 
 ## [0.8.0] - 2026-12-13
 
