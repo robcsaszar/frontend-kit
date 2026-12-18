@@ -8,7 +8,7 @@
     {
       "name": "robcsaszar-frontend-kit",
       "source": "./",
-      "description": "Frontend implementation and review skills for interface design, canvas, drag-and-drop, Svelte 5 / SvelteKit, and SVG animation work.",
+      "description": "Frontend implementation and review skills for interface design, canvas, drag-and-drop, Svelte 5 / SvelteKit, SVG animation, and Baseline-aware web platform work.",
       "version": "0.8.0"
     }
   ]
