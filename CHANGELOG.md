@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `with-web-platform`: Baseline-aware choice of CSS, HTML, JavaScript and Web API features. A four-phase procedure (find the target, look up every feature, choose and write, report a support ledger), references for CSS, HTML, JavaScript, Web APIs and fallbacks chosen by consequence, and generated status tables from the `web-features` dataset.
+- `with-web-platform`: `scripts/baseline.mjs`, a zero-dependency `lookup` over the bundled data and a `regen` command that rebuilds it from the `web-features` npm package with integrity checking, and its test file.
+
+### Changed
+
+- `README.md`, `AGENTS.md`, `SAFETY.md`: the new skill, its script and its test command.
+
 ## [0.8.0] - 2026-12-13
 
 ### Added

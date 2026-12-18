@@ -1,6 +1,6 @@
 # Safety notes
 
-Two skills in this collection ship scripts: `interface` (a read-only style scanner) and `interface-live` (a local helper server and a browser overlay for live variant sessions). Both are zero-dependency Node scripts: only Node's built-in modules, Node 20 or later, nothing installed or fetched at run time. `interface-init` ships no script, but one of its steps can install or fetch another skill; that is described at the end. This document describes what each does.
+Three skills in this collection ship scripts: `interface` (a read-only style scanner), `interface-live` (a local helper server and a browser overlay for live variant sessions) and `with-web-platform` (a Baseline status lookup and a data regenerator). All are zero-dependency Node scripts: only Node's built-in modules, Node 20 or later, nothing installed at run time. Only `with-web-platform`'s `regen` command makes a network call, described in its section. `interface-init` ships no script, but one of its steps can install or fetch another skill; that is described at the end. This document describes what each does.
 
 ## `interface/scripts/scan.mjs`
 
@@ -56,6 +56,16 @@ Served by the helper and loaded by the script tag in the entry file, in developm
 ## `interface-init`: installing or fetching `ai-design-dot-md`
 
 `interface-init` has no script. It delegates the DESIGN.md format to the `ai-design-dot-md` skill from the [`robcsaszar/scaffold`](https://github.com/robcsaszar/scaffold) collection, by the same author. When that skill is not installed, the agent asks the person to choose: install it with `npx skills add robcsaszar/scaffold --skill ai-design-dot-md`, which downloads the `skills` CLI from npm and the skill from GitHub, or read its two Markdown files once from `raw.githubusercontent.com`. Nothing is installed or fetched without that answer; with nobody to ask, the step is reported as blocked.
+
+## `with-web-platform/scripts/baseline.mjs`
+
+Invoked as `node scripts/baseline.mjs lookup <term>... [--json]` or `node scripts/baseline.mjs regen [--data <data.json>] [--version <x.y.z>] [--date <YYYY-MM-DD>]`.
+
+`lookup` reads `assets/baseline-index.tsv` inside the skill and prints the Baseline tier and dates of each matching feature to stdout. It writes nothing, starts no process, makes no network call and reads no environment variable.
+
+`regen` rebuilds the skill's data from the `web-features` package (Apache-2.0, published by the W3C WebDX Community Group). With `--data` it reads that local file and makes no network call. Without it, it makes two HTTPS GET requests to `registry.npmjs.org`: the package metadata (`/web-features/latest`, or the `--version` given) and the tarball that metadata names. It refuses a tarball URL outside `https://registry.npmjs.org/`, checks the tarball against the metadata's sha512 integrity value before reading it, unpacks it in memory, and parses only `package/data.json` as JSON; nothing from the package is executed or written to disk as-is. It then overwrites two files inside the skill directory, and nothing else: `assets/baseline-index.tsv` and `references/baseline-status.md`. It reads `assets/curated.json`. The skill tells the agent to run `regen` only when asked to update the data.
+
+Both exit `0` on success and `1` on a usage, network or data error (the reason on stderr); `lookup` exits `2` when a term matches nothing. `baseline.test.mjs` is the test file; run with `node --test`, it calls the module's functions in process and touches no files or network.
 
 ## Everything else
 

@@ -1,7 +1,7 @@
 {
   "name": "robcsaszar-frontend-kit",
   "version": "0.8.0",
-  "description": "Frontend implementation and review skills for interface design, canvas, drag-and-drop, Svelte 5 / SvelteKit, and SVG animation work.",
+  "description": "Frontend implementation and review skills for interface design, canvas, drag-and-drop, Svelte 5 / SvelteKit, SVG animation, and Baseline-aware web platform work.",
   "author": {
     "name": "Rob Csaszar",
     "url": "https://nhg.design"
@@ -18,6 +18,8 @@
     "svelte",
     "sveltekit",
     "svg-animation",
+    "baseline",
+    "web-platform",
     "frontend",
     "claude-code"
   ]
