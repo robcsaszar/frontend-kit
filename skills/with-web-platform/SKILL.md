@@ -19,7 +19,7 @@ The target is the lowest tier the project promises to support. Find it in this o
 
 1. `browserslist` in `package.json`, or `.browserslistrc`. `baseline widely available` → target **widely**. `baseline newly available` → **newly**. `baseline 2024` (a year) → features newly available in or before that year. Any other query (`defaults`, `last 2 versions`, `> 0.5%`, `not dead`, explicit versions) → **widely**, noted in the ledger as "approximated from `<query>`". A query that includes IE 11 or other browsers older than Baseline → treat every feature as **limited** and check MDN compatibility data.
 2. A stated support policy in `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` or the README.
-3. Nothing found → **widely**, and say in the ledger that it was assumed.
+3. Nothing found → **widely**, and say in the ledger that it was assumed and which files were checked. Never assume before checking 1 and 2; a target stated in the request overrides all three.
 
 Completion criterion: one target tier named, with where it came from.
 
@@ -46,6 +46,7 @@ MANDATORY READ the reference for each area the change touches, and only those: [
 For each feature, compare its tier with the target:
 
 - **At or above target** → (for a year target, a **newly** feature counts only when its newly date falls in or before that year) use it with no fallback, and delete the old fallback or library it makes unnecessary when the change already touches that code.
+- **Newly since less than three months ago**, at a newly target → treat it as below target, with the reason "newly since <date>": browsers that have not updated still lack it. Either it ships bare or it gets a fallback, never both; a ledger row that says "none needed" and then adds a polyfill or handler is a contradiction.
 - **Below target** → MANDATORY READ [`references/fallbacks.md`](references/fallbacks.md) and classify what a user without the feature loses: cosmetic, layout, functional, correctness, or security. The class decides the fallback; the file gives the idiom.
 
 When replacing a library with a built-in, compare behavior on edge inputs before claiming it is identical. `javascript.md` lists the known differences (`Object.groupBy` null prototype, `structuredClone` vs JSON, `AbortSignal.timeout` error name, `Set` intersection order, date-only string parsing).
@@ -59,15 +60,18 @@ End the answer with the ledger. It is required whenever Phase 2 ran.
 ```markdown
 Target: widely (assumed: no browserslist or policy found). Data: web-features 3.51.0, regenerated 2026-12-18.
 
-| Feature | id | Tier | Fallback |
-|---|---|---|---|
-| Container queries | `container-queries` | widely | none needed |
-| Anchor positioning | `anchor-positioning` | newly | functional: `@supports` + JS positioner |
-| text-wrap: pretty | `text-wrap-pretty` | limited | cosmetic: ships bare |
-| Sanitizer | `sanitizer` | limited | security: DOMPurify stays, `setHTML` when present |
+| Feature | id | Tier | Used | Fallback and why |
+|---|---|---|---|---|
+| Container queries | `container-queries` | widely | yes | none needed |
+| Anchor positioning | `anchor-positioning` | newly | yes | functional: `@supports` + JS positioner |
+| text-wrap: pretty | `text-wrap-pretty` | limited | yes | cosmetic: ships bare |
+| Sanitizer | `sanitizer` | limited | yes | security: DOMPurify stays, `setHTML` when present |
+| color-mix() | `color-mix` | widely | no | not support: shades differ from the Sass output |
 ```
 
-Completion criterion: one row per feature from Phase 2, the target line names its source, and no tier in the answer disagrees with the lookup.
+One table, these five columns, every cell filled. A swap considered and rejected gets a row with `Used: no` and its reason, so a reader can tell a support decision from a design one. Put notes about a feature in its row, not in bullets around the table.
+
+Completion criterion: one row per feature from Phase 2, no empty cell, the target line names its source, and no tier in the answer disagrees with the lookup.
 
 ## Error handling
 
