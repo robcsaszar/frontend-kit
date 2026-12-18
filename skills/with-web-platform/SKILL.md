@@ -25,13 +25,13 @@ Completion criterion: one target tier named, with where it came from.
 
 ## Phase 2 — Look up every feature
 
-List each platform feature the change uses or proposes, including the ones it would remove a library for. Then run one lookup for all of them:
+List each platform feature the change uses or proposes, including the ones it would remove a library for. Leave out features widely available for five years or more (grid, custom properties, `fetch`, `setTimeout`) unless the change replaces one or the user asks about it; listing them pads the ledger without changing a decision. Then run one lookup for all of them:
 
 ```sh
 node scripts/baseline.mjs lookup container-queries popover temporal overscroll
 ```
 
-Output is one line per match: `id`, tier (`widely`, `newly`, `limited`), dates, and for limited features which engines are missing or partial. Exit `0` all matched, `2` some term matched nothing (try the feature's name or a shorter word; the tsv has every id), `1` usage or data error. `--json` for structured output. For a quick scan of the common features, read `references/baseline-status.md` instead; it is the same data, curated and grouped by area.
+Output is one line per match: `id`, tier (`widely`, `newly`, `limited`), dates, and for limited features which engines are missing or partial. A sub-feature (`arrow-functions`, `getBoundingClientRect`, `inset`) matches the feature that owns it, marked `(… is part of this feature)`; that feature's tier is the answer. Exit `0` all matched, `2` some term matched nothing (try the feature's name or a shorter word; the tsv has every id), `1` usage or data error. `--json` for structured output. For a quick scan of the common features, read `references/baseline-status.md` instead; it is the same data, curated and grouped by area.
 
 The first output line names the web-features version and the date it was regenerated. If that date is more than three months old, say so in the ledger: later releases usually raise tiers, but data corrections can lower one. When a tier decides the fallback, say the data is stale, or run `regen` if the user allows it.
 
@@ -76,7 +76,7 @@ Completion criterion: one row per feature from Phase 2, no empty cell, the targe
 ## Error handling
 
 - `node` unavailable or the script fails twice: search `assets/baseline-index.tsv` for the id or name (tab-separated, one feature per line, same columns), and note `lookup by hand` in the ledger.
-- A feature the data does not track: say "not tracked" in the ledger, give MDN's compatibility table as the source to check, and treat it as **limited** until shown otherwise.
+- A feature the data does not track: say "not tracked" in the ledger, give MDN's compatibility table as the source to check, and treat it as **limited** until shown otherwise. A no-match is not evidence a feature is new: never rewrite working code into older syntax or APIs (arrow functions to `function`, `const` to `var`) because a lookup came back empty.
 - The user insists a feature is supported and the data disagrees: show the lookup line, then follow the user's call and record it in the ledger.
 
 ## Maintaining the data

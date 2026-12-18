@@ -14,6 +14,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 - `README.md`, `AGENTS.md`, `SAFETY.md`: the new skill, its script and its test command.
 - `with-web-platform`: from the first eval, a rule for features newly available less than three months ago (ship bare or fall back, never both), a fixed five-column ledger with every cell filled and rejected swaps as rows, and no assumed target before checking browserslist and policy files.
+- `with-web-platform`: `lookup` also matches browser-compat-data sub-feature names (`arrow-functions`, `getBoundingClientRect`, `inset`) and names the feature that owns them; the index gains an `aka` column. A no-match no longer licenses rewriting code into older syntax. The ledger leaves out features widely available for five years or more. Eval suite gains one assertion per scenario for the ledger and fallback rules.
 
 ## [0.8.0] - 2026-12-13
 

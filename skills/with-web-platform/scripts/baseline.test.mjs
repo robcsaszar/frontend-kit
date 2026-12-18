@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { gzipSync } from "node:zlib";
 import {
+	akaOf,
 	addMonths,
 	areaOf,
 	buildRows,
@@ -15,6 +16,7 @@ import {
 	renderStatus,
 	resolveId,
 	toRow,
+	viaAlias,
 } from "./baseline.mjs";
 
 const ALL = { chrome: "1", chrome_android: "1", edge: "1", firefox: "1", firefox_android: "1", safari: "1", safari_ios: "1" };
@@ -136,4 +138,24 @@ test("extractFromTar finds a file inside a ustar archive", () => {
 	assert.equal(extractFromTar(tar, "package/data.json").toString(), '{"features":{}}');
 	assert.equal(extractFromTar(tar, "package/missing.json"), null);
 	assert.ok(gzipSync(tar).length > 0);
+});
+
+test("akaOf lists compat-key leaves and skips the feature's own id", () => {
+	const f = { compat_features: ["javascript.functions", "javascript.functions.arrow_functions", "javascript.functions.default_parameters"] };
+	assert.equal(akaOf("functions", f), "arrow_functions default_parameters");
+	assert.equal(akaOf("x", {}), "");
+});
+
+test("lookup falls back to compat-key names after id and name matches", () => {
+	const rows = [
+		{ id: "functions", name: "Functions", tier: "widely", aka: "arrow_functions default_parameters" },
+		{ id: "arrow-keys", name: "Arrow keys", tier: "widely", aka: "" },
+		{ id: "dom", name: "DOM", tier: "widely", aka: "getBoundingClientRect" },
+	];
+	assert.deepEqual(lookup(rows, "arrow").map((r) => r.id), ["arrow-keys", "functions"]);
+	assert.deepEqual(lookup(rows, "arrow-functions").map((r) => r.id), ["functions"]);
+	assert.deepEqual(lookup(rows, "getboundingclientrect").map((r) => r.id), ["dom"]);
+	assert.equal(viaAlias(rows[0], "arrow"), "arrow_functions");
+	assert.equal(viaAlias(rows[1], "arrow"), "");
+	assert.equal(lookup(rows, "arr").some((r) => r.id === "functions"), false);
 });

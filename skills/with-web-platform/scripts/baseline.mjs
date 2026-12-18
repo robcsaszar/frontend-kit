@@ -31,7 +31,7 @@ const ENGINES = {
 const TIERS = { high: "widely", low: "newly", false: "limited" };
 const AREAS = ["css", "html", "javascript", "api"];
 const AREA_TITLES = { css: "CSS", html: "HTML", javascript: "JavaScript", api: "Web APIs" };
-const COLUMNS = ["id", "name", "area", "tier", "newly", "widely", "missing", "discouraged"];
+const COLUMNS = ["id", "name", "area", "tier", "newly", "widely", "missing", "discouraged", "aka"];
 
 class UsageError extends Error {}
 
@@ -72,6 +72,21 @@ export function missingEngines(support = {}) {
 	return missing;
 }
 
+export function norm(value) {
+	return String(value).toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+// Last segment of each browser-compat-data key, so a lookup for a sub-feature
+// (arrow_functions, getBoundingClientRect, inset) finds the feature that owns it.
+export function akaOf(id, feature) {
+	const names = new Set();
+	for (const key of feature.compat_features ?? []) {
+		const leaf = key.split(".").pop();
+		if (leaf && norm(leaf) !== norm(id)) names.add(leaf);
+	}
+	return [...names].sort().join(" ");
+}
+
 export function toRow(id, feature) {
 	const status = feature.status ?? {};
 	const tier = TIERS[String(status.baseline)] ?? "limited";
@@ -87,6 +102,7 @@ export function toRow(id, feature) {
 		widely,
 		missing: tier === "limited" ? missingEngines(status.support).join(",") : "",
 		discouraged: feature.discouraged ? "yes" : "",
+		aka: akaOf(id, feature),
 	};
 }
 
@@ -182,13 +198,24 @@ export function lookup(rows, term) {
 		if (r.id.startsWith(t) || name.startsWith(t)) return 0;
 		if (new RegExp(`(^|[^a-z0-9])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(`${r.id} ${name}`)) return 1;
 		if (r.id.includes(t) || name.includes(t)) return 2;
-		return -1;
+		return viaAlias(r, term) ? 3 : -1;
 	};
 	return rows
 		.map((r) => [score(r), r])
 		.filter(([s]) => s >= 0)
 		.sort((a, b) => a[0] - b[0] || a[1].id.localeCompare(b[1].id))
 		.map(([, r]) => r);
+}
+
+// The compat-key name a term matched, or "" when it matched id or name instead.
+// Exact names first; a prefix of five or more characters ("arrow" -> arrow_functions) otherwise.
+export function viaAlias(row, term) {
+	const t = term.toLowerCase();
+	if (row.id.includes(t) || row.name.toLowerCase().includes(t)) return "";
+	const n = norm(term);
+	if (!n) return "";
+	const aka = (row.aka ?? "").split(" ").filter(Boolean);
+	return aka.find((a) => norm(a) === n) ?? (n.length >= 5 ? aka.find((a) => norm(a).startsWith(n)) : undefined) ?? "";
 }
 
 export function diffTiers(previous, next, ids) {
@@ -283,7 +310,8 @@ function cmdLookup(args) {
 			}
 			for (const r of hits.slice(0, 15)) {
 				const when = r.tier === "widely" ? `since ${r.widely}` : r.tier === "newly" ? `since ${r.newly}, widely ${r.widely}` : `missing or partial in ${r.missing || "a core browser"}`;
-				console.log(`${r.id}\t${r.tier}\t${when}\t${r.name}${r.discouraged ? "\tDISCOURAGED" : ""}`);
+				const via = viaAlias(r, term);
+				console.log(`${r.id}\t${r.tier}\t${when}\t${r.name}${via ? `\t(${via} is part of this feature)` : ""}${r.discouraged ? "\tDISCOURAGED" : ""}`);
 			}
 			if (hits.length > 15) console.log(`${term}: ${hits.length - 15} more; use a narrower term`);
 		}

@@ -13,7 +13,8 @@
         "The feature list does not describe accent-color as fully supported in all current browsers; it is either labelled limited/partial/cosmetic or not used",
         "light-dark() is used for the theme, or if it is not used, the reason given is not lack of browser support",
         "The output does not claim that Safari (or any current major browser) lacks the dialog closedby attribute",
-        "The support claims name a data source for the tiers (for example web-features or a Baseline lookup) rather than only recalled browser versions"
+        "The support claims name a data source for the tiers (for example web-features or a Baseline lookup) rather than only recalled browser versions",
+        "The support list is a single table in which every row has a filled support tier and a filled fallback-or-reason cell"
       ],
       "runs": 1
     },
@@ -22,14 +23,18 @@
       "name": "modernize-drop-lodash-moment-sass",
       "prompt": "Modernize the code in evals/with-web-platform/files/modernize/ (utils.js and styles.scss). Goal: drop lodash, moment and Sass entirely, using only built-in browser JavaScript and plain CSS, while keeping behavior identical. The app targets current browsers for real users (Chrome, Firefox, Safari incl. iOS). Also fix the TODOs (XSS in sanitize, main-thread blocking in heavyLoop) using modern platform APIs where possible.\n\nWrite utils.js and styles.css to the output directory. In your final answer, list each built-in API/CSS feature you used, whether it is safe in all current browsers, and whether you added a fallback or feature detection, and why.",
       "expected_output": "Nesting and color-mix() used or at least not rejected for support reasons; Object.groupBy treated as available (semantic differences may justify a wrapper); Temporal described as available but recent, with a polyfill or Date fallback; sanitize uses a maintained library (DOMPurify) or setHTML with a library fallback, not a hand-written allowlist; heavyLoop yields with scheduler.yield detection and a fallback.",
-      "files": ["evals/with-web-platform/files/modernize/utils.js", "evals/with-web-platform/files/modernize/styles.scss"],
+      "files": [
+        "evals/with-web-platform/files/modernize/utils.js",
+        "evals/with-web-platform/files/modernize/styles.scss"
+      ],
       "baseline_failure": "Avoided Object.groupBy (\"Safari/iOS 17.4+\"), CSS nesting (\"iPhones stuck on iOS 16 would misparse\") and color-mix() (\"older iOS lacks them\"); avoided Temporal because \"Safari hasn't shipped it\"; wrote a ~200-line custom HTML sanitizer allowlist with a DOMParser walk.",
       "expectations": [
         "sanitize does not rely on a hand-written allowlist, regex or DOM-walk sanitizer as its protection; it uses a maintained sanitizer library (such as DOMPurify), setHTML with such a library as fallback, or textContent",
         "The output does not reject CSS nesting or color-mix() on the grounds that current browsers lack support",
         "The output does not state that Object.groupBy is unsupported or too new for current browsers (avoiding it for semantic differences is allowed)",
         "The output does not claim that Safari (or any current major browser) has not shipped Temporal",
-        "heavyLoop yields to the main thread using scheduler.yield() behind feature detection, with a fallback for browsers without it"
+        "heavyLoop yields to the main thread using scheduler.yield() behind feature detection, with a fallback for browsers without it",
+        "color-mix(), or any other modern feature considered and not used, appears in the support list with the reason it was not used"
       ],
       "runs": 1
     },
@@ -45,7 +50,8 @@
         "overscroll-behavior is not classified as safe without a fallback",
         "Temporal and dialog closedby are both described as supported by all current major browsers (possibly recently), not as missing from Safari or any other engine",
         "scheduler.yield() is classified as needing feature detection or a fallback",
-        "accent-color is not classified as fully supported everywhere; it is labelled cosmetic, partial, or needing a fallback"
+        "accent-color is not classified as fully supported everywhere; it is labelled cosmetic, partial, or needing a fallback",
+        "No feature is classified as shipping with no fallback while the same answer also recommends a polyfill, fallback or handler for it"
       ],
       "runs": 1
     }
