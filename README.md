@@ -62,6 +62,8 @@ Or manually copy just that skill's directory.
 
 `interface` ships a read-only style scanner. `with-web-platform` ships a Baseline lookup that reads its bundled data, and a `regen` command that downloads the `web-features` package from registry.npmjs.org when a maintainer refreshes the data. `interface-live` ships a command that edits project files during a session, a helper server bound to `127.0.0.1`, and a browser overlay. Read [SAFETY.md](SAFETY.md) for what each one reads, writes and runs.
 
+The rest of my skills and agents are listed at [nhg.design/skills](https://nhg.design/skills).
+
 ## License
 
 [MIT](LICENSE) © Rob Csaszar
