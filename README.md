@@ -2,7 +2,7 @@
 
 # frontend-kit
 
-7 skills: UI design rules, design context, live variants, SvelteKit, canvas, drag-drop, SVG anim. Build UI right first try.
+8 skills: UI design rules, design context, live variants, SvelteKit, canvas, drag-drop, SVG anim, web platform. Build UI right first try.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![skills.sh](https://skills.sh/b/robcsaszar/frontend-kit)](https://skills.sh/robcsaszar/frontend-kit)
 
@@ -61,6 +61,8 @@ Or manually copy just that skill's directory.
 ## Safety
 
 `interface` ships a read-only style scanner. `with-web-platform` ships a Baseline lookup that reads its bundled data, and a `regen` command that downloads the `web-features` package from registry.npmjs.org when a maintainer refreshes the data. `interface-live` ships a command that edits project files during a session, a helper server bound to `127.0.0.1`, and a browser overlay. Read [SAFETY.md](SAFETY.md) for what each one reads, writes and runs.
+
+The rest of my skills and agents are listed at [nhg.design/skills](https://nhg.design/skills).
 
 ## License
 
