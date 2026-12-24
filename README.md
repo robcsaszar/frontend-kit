@@ -2,7 +2,7 @@
 
 # frontend-kit
 
-7 skills: UI design rules, design context, live variants, SvelteKit, canvas, drag-drop, SVG anim. Build UI right first try.
+8 skills: UI design rules, design context, live variants, SvelteKit, canvas, drag-drop, SVG anim, web platform. Build UI right first try.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![skills.sh](https://skills.sh/b/robcsaszar/frontend-kit)](https://skills.sh/robcsaszar/frontend-kit)
 
